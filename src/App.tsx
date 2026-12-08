@@ -1,4 +1,11 @@
+import { useState } from 'react'
 import portrait from './assets/portrait-placeholder.png'
+
+const fontOptions = [
+  { id: 'space', label: 'Space Grotesk' },
+  { id: 'ibm', label: 'IBM Plex Mono' },
+  { id: 'courier', label: 'Courier Prime' },
+]
 
 const experience = [
   {
@@ -48,8 +55,24 @@ function SectionTitle({
 }
 
 function App() {
+  const [font, setFont] = useState('space')
+
   return (
-    <main className="page">
+    <main className={`page font-${font}`}>
+      <div className="font-switcher" aria-label="Font preview">
+        <span>Font</span>
+        {fontOptions.map((option) => (
+          <button
+            className={font === option.id ? 'active' : ''}
+            key={option.id}
+            onClick={() => setFont(option.id)}
+            type="button"
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
       <div className="content">
         <section className="hero" id="home">
           <div className="intro">

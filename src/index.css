@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -28,6 +29,58 @@
 .page {
   min-height: 100vh;
   background: #fff;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-ibm {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.font-courier {
+  font-family: 'Courier Prime', monospace;
+}
+
+.font-switcher {
+  display: flex;
+  position: fixed;
+  z-index: 30;
+  top: 18px;
+  left: 50%;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #d8d8d4;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+  font-family: Arial, Helvetica, sans-serif;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+
+.font-switcher > span {
+  padding: 0 9px;
+  color: #999993;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.font-switcher button {
+  padding: 7px 10px;
+  border-radius: 2px;
+  color: #777771;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.font-switcher button:hover,
+.font-switcher button.active {
+  color: #fff;
+  background: #383834;
 }
 
 .content {
@@ -226,6 +279,16 @@
 }
 
 @media (max-width: 760px) {
+  .font-switcher {
+    top: 10px;
+    max-width: calc(100% - 20px);
+    overflow-x: auto;
+  }
+
+  .font-switcher > span {
+    display: none;
+  }
+
   .content {
     width: min(100% - 40px, 560px);
     padding-top: 58px;
