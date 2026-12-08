@@ -33,47 +33,15 @@
 .content {
   width: min(910px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 111px 0 120px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 53px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -1.2px;
-}
-
-.rail {
-  display: flex;
-  position: fixed;
-  z-index: 20;
-  top: 166px;
-  right: 26px;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.rail a {
-  width: 18px;
-  height: 2px;
-  background: #e5e5e3;
-  transition: width 150ms ease, background 150ms ease;
-}
-
-.rail a.current,
-.rail a:hover {
-  width: 21px;
-  background: #3b3b37;
+  padding: 0 0 120px;
 }
 
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 680px;
-  align-items: start;
-  padding-top: 154px;
+  align-items: center;
+  padding-top: 0;
 }
 
 .intro h2 {
@@ -85,8 +53,7 @@ h1 {
 }
 
 .role,
-.years,
-.summary {
+.years {
   margin: 0;
   font-size: 20px;
   line-height: 1.45;
@@ -98,45 +65,7 @@ h1 {
 }
 
 .years {
-  margin-bottom: 13px;
-}
-
-.summary {
-  max-width: 480px;
-  font-style: italic;
-  line-height: 1.55;
-}
-
-.contact-button {
-  display: flex;
-  width: 474px;
-  max-width: 100%;
-  height: 72px;
-  align-items: center;
-  gap: 16px;
-  margin-top: 92px;
-  padding: 0 18px;
-  background: #f0f3ee;
-  color: #62635e;
-  font-size: 20px;
-  transition: background 150ms ease;
-}
-
-.contact-button:hover {
-  background: #e8ede5;
-}
-
-.contact-button svg {
-  width: 26px;
-  height: 26px;
-  fill: #62635e;
-  stroke: #f0f3ee;
-  stroke-width: 1;
-}
-
-.contact-button span {
-  padding-bottom: 3px;
-  border-bottom: 1px solid #bebfba;
+  margin-bottom: 0;
 }
 
 .portrait {
@@ -149,15 +78,15 @@ h1 {
   width: 374px;
   height: 374px;
   overflow: hidden;
+  border: 1px solid #252521;
   border-radius: 50%;
-  background: #ffd45b;
+  background: #fff;
 }
 
 .portrait-circle img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
   transform: scale(1.04) translateY(10px);
 }
 
@@ -262,10 +191,6 @@ h1 {
   border-left: 1px solid #efefed;
 }
 
-.skill-columns {
-  grid-template-columns: 1fr 1.4fr;
-}
-
 .experience-columns {
   grid-template-columns: 1fr 1.3fr 0.8fr;
 }
@@ -306,18 +231,10 @@ h1 {
     padding-top: 58px;
   }
 
-  h1 {
-    font-size: clamp(36px, 11vw, 48px);
-  }
-
-  .rail {
-    display: none;
-  }
-
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
-    padding-top: 90px;
+    padding-top: 70px;
   }
 
   .intro h2 {
@@ -334,10 +251,6 @@ h1 {
   .portrait-circle {
     width: min(76vw, 330px);
     height: min(76vw, 330px);
-  }
-
-  .contact-button {
-    margin-top: 55px;
   }
 
   .cv-section {

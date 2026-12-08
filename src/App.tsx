@@ -1,18 +1,5 @@
 import portrait from './assets/portrait-placeholder.png'
 
-const skills = [
-  ['Go', 'Backend development'],
-  ['Python', 'Development & automation'],
-  ['Linux', 'System administration'],
-  ['HTML / CSS', 'Web development'],
-  ['JavaScript', 'Web development'],
-  ['Git', 'Version control'],
-  ['Computer Networks', 'Infrastructure'],
-  ['Information Security', 'Systems audit'],
-  ['AI Agents', 'Savvy platform'],
-  ['CAD / BIM', 'Software support'],
-]
-
 const experience = [
   {
     period: 'Apr 2026 — Present',
@@ -25,22 +12,6 @@ const experience = [
     role: 'AI Agents Specialist',
   },
 ]
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 6h18v12H3V6Zm0 1 9 7 9-7" />
-    </svg>
-  )
-}
-
-function ToolIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14.5 6.5a4.8 4.8 0 0 0-6.2 6.2L3 18l3 3 5.3-5.3a4.8 4.8 0 0 0 6.2-6.2l-3 3-3-3 3-3Z" />
-    </svg>
-  )
-}
 
 function BriefcaseIcon() {
   return (
@@ -79,57 +50,18 @@ function SectionTitle({
 function App() {
   return (
     <main className="page">
-      <nav className="rail" aria-label="Page sections">
-        <a className="current" href="#home" aria-label="Home" />
-        <a href="#skills" aria-label="Skills" />
-        <a href="#experience" aria-label="Experience" />
-        <a href="#education" aria-label="Education" />
-        <a href="#contact" aria-label="Contact" />
-      </nav>
-
       <div className="content">
-        <h1>Aibolat Ermekbay Portfolio</h1>
-
         <section className="hero" id="home">
           <div className="intro">
             <h2>Hi, I am Aibolat</h2>
-            <p className="role">Backend developer</p>
+            <p className="role">Technical Support Engineer</p>
             <p className="years">1+ Years</p>
-            <p className="summary">
-              I build backend solutions, work with AI agents, and research the
-              security of LLM-generated code.
-            </p>
-            <a className="contact-button" href="mailto:aibolatermekbay@internet.ru">
-              <MailIcon />
-              <span>Contact Me</span>
-            </a>
           </div>
 
           <div className="portrait">
             <div className="portrait-circle">
               <img src={portrait} alt="Temporary portrait of Aibolat Ermekbay" />
             </div>
-          </div>
-        </section>
-
-        <section className="cv-section" id="skills">
-          <SectionTitle title="SKILL SETS" icon={<ToolIcon />} />
-          <div className="database">
-            <div className="group-row">
-              <span className="caret">▼</span>
-              <span className="group-label">Programming Languages & Technologies</span>
-              <span className="count">{skills.length}</span>
-            </div>
-            <div className="table-head skill-columns">
-              <span>Aa&nbsp; Name</span>
-              <span>◕&nbsp; Focus</span>
-            </div>
-            {skills.map(([name, focus]) => (
-              <div className="table-row skill-columns" key={name}>
-                <span>{name}</span>
-                <span>{focus}</span>
-              </div>
-            ))}
           </div>
         </section>
 
