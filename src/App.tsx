@@ -60,7 +60,7 @@ function App() {
 
           <div className="portrait">
             <div className="portrait-circle">
-              <img src={portrait} alt="Temporary portrait of Aibolat Ermekbay" />
+              <img src={portrait} alt="Temporary portrait of Aibolat Yermekbay" />
             </div>
           </div>
         </section>
