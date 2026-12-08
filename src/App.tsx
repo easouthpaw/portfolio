@@ -1,219 +1,203 @@
-import { useState } from 'react'
+const skills = [
+  { name: 'Go / Backend', level: 'Основной стек' },
+  { name: 'Python', level: 'Разработка и автоматизация' },
+  { name: 'Linux / Networks', level: 'Администрирование' },
+  { name: 'AI Agents', level: 'Проектирование и внедрение' },
+]
 
-const concepts = [
+const experience = [
   {
-    id: 'editorial',
-    number: '01',
-    name: 'Editorial CV',
-    note: 'Спокойно · профессионально · универсально',
+    date: '2026 — сейчас',
+    role: 'Инженер технической поддержки',
+    company: 'ТОО «Лайн-Практик»',
+    description:
+      'Развёртывание и сопровождение инженерных САПР/BIM-систем, диагностика и решение технических проблем.',
   },
   {
-    id: 'dossier',
-    number: '02',
-    name: 'Technical Dossier',
-    note: 'Технологично · системно · нишево',
-  },
-  {
-    id: 'swiss',
-    number: '03',
-    name: 'Swiss Grid',
-    note: 'Смело · типографично · заметно',
+    date: '2025',
+    role: 'Специалист по AI-агентам',
+    company: 'ИП «Бекайдарова»',
+    description:
+      'Проектирование AI-агентов, автоматизация бизнес-процессов и оптимизация баз знаний.',
   },
 ]
 
-function EditorialPreview() {
+function ArrowIcon() {
   return (
-    <div className="preview editorial-preview">
-      <div className="editorial-top">
-        <span>Астана, Казахстан</span>
-        <span>Портфолио · 2026</span>
-      </div>
-
-      <header className="editorial-hero">
-        <p className="eyebrow">Backend developer</p>
-        <h2>
-          Айболат
-          <br />
-          Ермекбай
-        </h2>
-        <p className="editorial-intro">
-          Разрабатываю backend-системы, внедряю AI-агентов и исследую
-          безопасность кода.
-        </p>
-      </header>
-
-      <div className="editorial-rule" />
-
-      <section className="editorial-section">
-        <p className="section-label">01 / Опыт</p>
-        <div>
-          <article>
-            <p className="job-meta">2026 — сейчас</p>
-            <h3>Инженер технической поддержки</h3>
-            <p>Лайн-Практик · САПР/BIM-системы</p>
-          </article>
-          <article>
-            <p className="job-meta">2025</p>
-            <h3>Специалист по AI-агентам</h3>
-            <p>Проектирование и внедрение автоматизаций</p>
-          </article>
-        </div>
-      </section>
-
-      <div className="editorial-skills">
-        <span>GO</span>
-        <span>PYTHON</span>
-        <span>LINUX</span>
-        <span>SECURITY</span>
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h13M13 6l6 6-6 6" />
+    </svg>
   )
 }
 
-function DossierPreview() {
+function MailIcon() {
   return (
-    <div className="preview dossier-preview">
-      <div className="dossier-status">
-        <span className="status-dot" />
-        AVAILABLE FOR OPPORTUNITIES
-        <span>AST / UTC+5</span>
-      </div>
-
-      <header className="dossier-hero">
-        <p>// PROFILE_001</p>
-        <h2>AIBOLAT<br />ERMEKBAY</h2>
-        <div className="dossier-role">
-          <span>BACKEND</span>
-          <span>AI SYSTEMS</span>
-          <span>SECURITY</span>
-        </div>
-      </header>
-
-      <section className="dossier-console">
-        <p><span>$</span> cat profile.txt</p>
-        <p className="console-result">
-          Go-разработчик и специалист по информационным системам. Создаю
-          надёжные решения на пересечении backend, AI и security.
-        </p>
-      </section>
-
-      <section className="dossier-grid">
-        <div>
-          <p className="dossier-label">STACK</p>
-          <p>Go / Python</p>
-          <p>Linux / Git</p>
-          <p>Networks / AI</p>
-        </div>
-        <div>
-          <p className="dossier-label">CURRENT</p>
-          <p>Line-Practice</p>
-          <p>Esil University</p>
-          <p>Astana, KZ</p>
-        </div>
-      </section>
-
-      <div className="dossier-footer">
-        <span>github.com/easouthpaw</span>
-        <span>SYS.ONLINE</span>
-      </div>
-    </div>
-  )
-}
-
-function SwissPreview() {
-  return (
-    <div className="preview swiss-preview">
-      <div className="swiss-top">
-        <span>PORTFOLIO</span>
-        <span>ASTANA / KZ</span>
-      </div>
-
-      <header className="swiss-hero">
-        <p className="swiss-index">01—26</p>
-        <h2>
-          AIBOLAT
-          <br />
-          ERMEKBAY
-        </h2>
-        <div className="swiss-blue-block">BE</div>
-      </header>
-
-      <section className="swiss-about">
-        <p className="swiss-title">BACKEND / AI / SECURITY</p>
-        <p>
-          Строю системы, автоматизирую процессы и исследую безопасность
-          программного кода.
-        </p>
-      </section>
-
-      <section className="swiss-bottom">
-        <div className="swiss-year">2026</div>
-        <div>
-          <p>GO DEVELOPER</p>
-          <p>INFORMATION SYSTEMS</p>
-          <p>OPEN TO WORK</p>
-        </div>
-      </section>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 6.5h18v12H3zM3 7l9 7 9-7" />
+    </svg>
   )
 }
 
 function App() {
-  const [selected, setSelected] = useState('editorial')
-
   return (
-    <main className="showcase">
-      <header className="showcase-header">
-        <div>
-          <p className="showcase-kicker">Черновые направления</p>
-          <h1>Три характера<br />одного портфолио</h1>
-        </div>
-        <div className="showcase-description">
-          <p>
-            Это быстрые визуальные эскизы, а не финальные страницы. Выберите
-            направление, которое ближе по настроению.
-          </p>
-          <div className="legend">
-            <span><i className="legend-dot active-dot" /> выбран</span>
-            <span><i className="legend-dot" /> вариант</span>
-          </div>
-        </div>
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="В начало">
+          AE<span>.</span>
+        </a>
+        <nav className="top-nav" aria-label="Главная навигация">
+          <a href="#about">Обо мне</a>
+          <a href="#skills">Навыки</a>
+          <a href="#experience">Опыт</a>
+        </nav>
+        <a className="header-contact" href="mailto:aibolatermekbay@internet.ru">
+          Связаться
+          <ArrowIcon />
+        </a>
       </header>
 
-      <section className="concept-grid" aria-label="Варианты дизайна">
-        {concepts.map((concept) => (
-          <article
-            className={`concept-card ${selected === concept.id ? 'selected' : ''}`}
-            key={concept.id}
-          >
-            <button
-              className="concept-heading"
-              onClick={() => setSelected(concept.id)}
-              aria-pressed={selected === concept.id}
-            >
-              <span className="concept-number">{concept.number}</span>
-              <span>
-                <strong>{concept.name}</strong>
-                <small>{concept.note}</small>
-              </span>
-              <span className="select-mark">
-                {selected === concept.id ? 'Выбрано' : 'Выбрать'}
-              </span>
-            </button>
+      <aside className="side-nav" aria-label="Навигация по разделам">
+        <a className="active" href="#home" aria-label="Главная" />
+        <a href="#about" aria-label="Обо мне" />
+        <a href="#skills" aria-label="Навыки" />
+        <a href="#experience" aria-label="Опыт" />
+        <a href="#contact" aria-label="Контакты" />
+      </aside>
 
-            {concept.id === 'editorial' && <EditorialPreview />}
-            {concept.id === 'dossier' && <DossierPreview />}
-            {concept.id === 'swiss' && <SwissPreview />}
-          </article>
-        ))}
+      <section className="hero section-shell" id="home">
+        <div className="hero-copy">
+          <p className="hero-kicker">Привет, я Айболат</p>
+          <h1>
+            Backend
+            <br />
+            Developer<span>.</span>
+          </h1>
+          <p className="hero-role">Go · Python · AI Systems</p>
+          <p className="hero-description">
+            Создаю backend-решения, внедряю AI-агентов и исследую безопасность
+            программного кода.
+          </p>
+          <div className="hero-actions">
+            <a className="primary-button" href="mailto:aibolatermekbay@internet.ru">
+              <MailIcon />
+              Написать мне
+            </a>
+            <a
+              className="text-link"
+              href="https://github.com/easouthpaw"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+              <ArrowIcon />
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-visual" aria-label="Место для портрета">
+          <div className="sun-circle" />
+          <div className="portrait-placeholder">
+            <span>AE</span>
+            <small>portrait</small>
+          </div>
+          <p className="visual-note">ASTANA · KAZAKHSTAN</p>
+          <div className="orbit-label">OPEN TO WORK</div>
+        </div>
+
+        <a className="scroll-cue" href="#about">
+          <span>Прокрутить</span>
+          <i />
+        </a>
       </section>
 
-      <footer className="showcase-footer">
-        <p>
-          Сейчас выбран: <strong>{concepts.find((item) => item.id === selected)?.name}</strong>
-        </p>
-        <p>После выбора доработаем структуру, цвета и контент.</p>
-      </footer>
+      <section className="about section-shell" id="about">
+        <div className="section-heading">
+          <p>01 / Обо мне</p>
+          <h2>
+            Системный подход
+            <br />
+            к технологиям<span>.</span>
+          </h2>
+        </div>
+        <div className="about-copy">
+          <p className="about-lead">
+            Я специалист по информационным системам из Астаны. Работаю на
+            пересечении backend-разработки, AI и информационной безопасности.
+          </p>
+          <p>
+            Сейчас развиваюсь в Go и исследую автоматизированный анализ
+            безопасности кода, сгенерированного языковыми моделями.
+          </p>
+          <div className="quick-facts">
+            <div>
+              <strong>4</strong>
+              <span>основных направления</span>
+            </div>
+            <div>
+              <strong>5+</strong>
+              <span>профессиональных сертификатов</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="skills section-shell" id="skills">
+        <div className="section-heading compact">
+          <p>02 / Навыки</p>
+          <h2>Что я использую<span>.</span></h2>
+        </div>
+        <div className="skill-list">
+          {skills.map((skill, index) => (
+            <article className="skill-row" key={skill.name}>
+              <span className="skill-number">0{index + 1}</span>
+              <h3>{skill.name}</h3>
+              <p>{skill.level}</p>
+              <ArrowIcon />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="experience section-shell" id="experience">
+        <div className="section-heading compact">
+          <p>03 / Опыт</p>
+          <h2>Где я работал<span>.</span></h2>
+        </div>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article className="timeline-item" key={item.company}>
+              <p className="timeline-date">{item.date}</p>
+              <div>
+                <h3>{item.role}</h3>
+                <p className="timeline-company">{item.company}</p>
+              </div>
+              <p className="timeline-description">{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact section-shell" id="contact">
+        <p className="contact-kicker">04 / Контакты</p>
+        <div className="contact-content">
+          <h2>
+            Давайте создадим
+            <br />
+            что-то полезное<span>.</span>
+          </h2>
+          <a href="mailto:aibolatermekbay@internet.ru">
+            aibolatermekbay@internet.ru
+            <ArrowIcon />
+          </a>
+        </div>
+        <footer>
+          <span>© 2026 Айболат Ермекбай</span>
+          <a href="https://github.com/easouthpaw" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <span>Астана, Казахстан</span>
+        </footer>
+      </section>
     </main>
   )
 }
